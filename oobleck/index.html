@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>叩くと固まる水</title>
+<meta name="description" content="速く叩くと固まり、ゆっくり触ると沈む。水溶き片栗粉を再現したPWA">
+<meta name="theme-color" content="#b3283a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="叩くと固まる水">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="水溶き片栗粉の液面。速く叩くと固まり、触れ続けると指が沈みます"></canvas>
+
+<header class="readout" hidden>
+  <p class="count"><span id="steps">0</span><small>歩</small><em id="best"></em></p>
+  <p id="status" role="status"></p>
+</header>
+
+<section class="intro" id="intro">
+  <h1>叩くと固まる水</h1>
+  <p>濃く溶いた片栗粉は、速く叩くと固まり、ゆっくり触ると液体に戻ります。</p>
+  <p>指2本で交互に叩けば、液の上を走れます。足を止めると沈みます。</p>
+  <button id="start" class="primary">触ってみる</button>
+  <p class="note" id="startNote">音が出ます。</p>
+</section>
+
+<footer class="controls" hidden>
+  <label for="phi"><span>片栗粉の割合</span><output id="phiText" for="phi">57%</output></label>
+  <input id="phi" type="range" min="46" max="58" step="1" value="57">
+  <div class="row">
+    <button id="sound" aria-pressed="true">音 オン</button>
+    <button id="about">しくみ</button>
+  </div>
+</footer>
+
+<dialog id="aboutDialog">
+  <h2>しくみ</h2>
+  <p>濃く溶いた片栗粉は、ゆっくり動かすと流れ、急に力をかけると粒どうしが詰まって固まります。この性質はダイラタンシーと呼ばれています。</p>
+  <p>画面では、場所ごとの力から流れやすさを計算し、液面のへこみが戻る様子を毎回その場で解いています。式は、粒の摩擦で粘りが急に増すことを表す「Wyart–Catesモデル」を簡単にしたものです。片栗粉のようなでんぷんは、この式の前提に当てはまらないという研究もあります。</p>
+  <h3>本物と同じところ</h3>
+  <p>叩くと固まる範囲が外へ広がり、力が抜けると液体に戻ります。固まった面は水が粒のすき間に引き込まれ、つやが消えます。片栗粉が少ないと固まりません。</p>
+  <h3>本物と違うところ</h3>
+  <p>スマホの画面は指の力や速さを測れません。そのため、触れた瞬間はいつも「叩いた」とみなし、触れ続けると力が抜ける計算にしています。割合の数字や戻る時間も、遊びやすさに合わせた目安です。</p>
+  <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
