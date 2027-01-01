@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "過冷却水",
+  "short_name": "過冷却水",
+  "description": "静かに冷やした水が、スマホを叩いた衝撃で一気に凍る",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#04141c",
+  "theme_color": "#04141c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

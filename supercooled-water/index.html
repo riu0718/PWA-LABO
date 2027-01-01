@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>過冷却水</title>
+<meta name="description" content="静かに冷やした水が、スマホを叩いた衝撃で一気に凍るPWA">
+<meta name="theme-color" content="#04141c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="過冷却水">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="intro">
+<canvas id="view" aria-label="水面。氷点下で触れると凍ります"></canvas>
+
+<header class="readout" hidden>
+  <p class="temp"><span id="temp">4.0</span><small>℃</small></p>
+  <div class="scale" aria-hidden="true"><i id="needle"></i><b>0</b></div>
+  <p id="status" role="status"></p>
+</header>
+
+<section class="intro" id="intro">
+  <h1>過冷却水</h1>
+  <p>水は静かに冷やすと、0℃を下回っても凍らないことがあります。そこへ衝撃を与えると、一気に氷になります。</p>
+  <p>机にスマホを置いて待ち、氷点下になったら机か本体を軽く叩いてください。画面に触れても凍ります。</p>
+  <button id="start" class="primary">冷やしはじめる</button>
+  <p class="note" id="startNote">衝撃を測るため、モーションセンサーの許可を求めることがあります。音が出ます。</p>
+</section>
+
+<footer class="controls" hidden>
+  <button id="melt" hidden>溶かしてもう一度</button>
+  <span></span>
+  <button id="sound" aria-pressed="true">音 オン</button>
+  <button id="about">しくみ</button>
+</footer>
+
+<dialog id="aboutDialog">
+  <h2>しくみ</h2>
+  <p>氷の模様は録画ではなく、毎回その場で計算しています。結晶成長を扱う「フェーズフィールド法」(小林モデル)を、スマホのGPUで解いています。</p>
+  <h3>本物と同じところ</h3>
+  <p>凍るときに熱が出るので、温度は0℃へ跳ね上がります。よく冷えた水ほど小さな衝撃で凍り、氷は速く伸びます。枝は60度おきに分かれます。</p>
+  <h3>本物と違うところ</h3>
+  <p>冷える時間は約10秒に縮めています。また、−12℃の水が一瞬で氷になる割合は、熱の計算では約15%です。この画面では見やすいように、氷を実際より多く描いています。</p>
+  <form method="dialog"><button class="primary">閉じる</button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
